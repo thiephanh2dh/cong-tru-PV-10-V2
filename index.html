@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Toán Vui Cùng Thầy Thiệp</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 900;
+        }
+
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .mode-btn {
+            background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+            border: none;
+            padding: 20px 30px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            transform: scale(1.1);
+        }
+
+        .game-area {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 5px solid #ff6b6b;
+        }
+
+        .question {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #333;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .visual-question {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .number-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .visual-item {
+            font-size: 3rem;
+            animation: wiggle 2s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .operator {
+            font-size: 4rem;
+            color: #ff6b6b;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .equals {
+            font-size: 4rem;
+            color: #4ecdc4;
+            font-weight: 900;
+        }
+
+        .answers {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .answer-btn {
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            border: none;
+            padding: 20px 30px;
+            border-radius: 20px;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            min-width: 80px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .feedback {
+            font-size: 4rem;
+            margin: 20px 0;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .correct {
+            animation: celebrate 1s ease-in-out;
+        }
+
+        .incorrect {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes celebrate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3) rotate(10deg); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .score {
+            background: linear-gradient(45deg, #a8e6cf, #88d8a3);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .new-question-btn {
+            background: linear-gradient(45deg, #fd79a8, #e84393);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin-left: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .new-question-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .floating-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffd93d;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .question { font-size: 2.5rem; }
+            .operator, .equals { font-size: 3rem; }
+            .answer-btn { font-size: 2rem; padding: 15px 25px; }
+            .visual-item { font-size: 2.5rem; }
+            .mode-btn { font-size: 1.2rem; padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🌟 Thầy Thiệp chúc các trò nhí học thật vui! 🌟</h1>
+        </div>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('number')">🔢 Chữ Số</button>
+            <button class="mode-btn" onclick="setMode('visual')">🎨 Hình Ảnh</button>
+        </div>
+
+        <div class="game-area">
+            <div id="question-area">
+                <div class="question" id="question"></div>
+                <div class="visual-question" id="visual-question" style="display: none;"></div>
+            </div>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div style="margin-top: 20px;">
+                <span class="score" id="score">Điểm: 0</span>
+                <button class="new-question-btn" onclick="generateQuestion()">Câu Mới! 🎯</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentMode = 'number';
+        let score = 0;
+        let currentAnswer = 0;
+        let questionAnswered = false;
+
+        const visualItems = ['🍎', '🍌', '🍊', '🍇', '🍓', '🥕', '🌟', '🎈', '🧸', '🚗'];
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '⭐';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateQuestion();
+        }
+
+        function generateQuestion() {
+            questionAnswered = false;
+            document.getElementById('feedback').innerHTML = '';
+            
+            const num1 = Math.floor(Math.random() * 6) + 1;
+            const num2 = Math.floor(Math.random() * 6) + 1;
+            const isAddition = Math.random() > 0.5;
+            
+            let operator, result;
+            if (isAddition) {
+                operator = '+';
+                result = num1 + num2;
+            } else {
+                if (num1 >= num2) {
+                    operator = '-';
+                    result = num1 - num2;
+                } else {
+                    operator = '-';
+                    result = num2 - num1;
+                    // Swap để đảm bảo kết quả không âm
+                    const temp = num1;
+                    num1 = num2;
+                    num2 = temp;
+                }
+            }
+
+            currentAnswer = result;
+
+            if (currentMode === 'number') {
+                document.getElementById('question').style.display = 'block';
+                document.getElementById('visual-question').style.display = 'none';
+                document.getElementById('question').innerHTML = `${num1} ${operator} ${num2} = ?`;
+            } else {
+                document.getElementById('question').style.display = 'none';
+                document.getElementById('visual-question').style.display = 'flex';
+                
+                const visualQuestion = document.getElementById('visual-question');
+                const item = visualItems[Math.floor(Math.random() * visualItems.length)];
+                
+                let visualHTML = '<div class="number-group">';
+                for (let i = 0; i < num1; i++) {
+                    visualHTML += `<span class="visual-item">${item}</span>`;
+                }
+                visualHTML += '</div>';
+                
+                visualHTML += `<span class="operator">${operator}</span>`;
+                
+                visualHTML += '<div class="number-group">';
+                for (let i = 0; i < num2; i++) {
+                    visualHTML += `<span class="visual-item">${item}</span>`;
+                }
+                visualHTML += '</div>';
+                
+                visualHTML += '<span class="equals">=</span><span class="operator">?</span>';
+                
+                visualQuestion.innerHTML = visualHTML;
+            }
+
+            generateAnswerOptions(result);
+        }
+
+        function generateAnswerOptions(correctAnswer) {
+            const answers = [correctAnswer];
+            
+            while (answers.length < 4) {
+                const wrongAnswer = Math.floor(Math.random() * 11);
+                if (!answers.includes(wrongAnswer)) {
+                    answers.push(wrongAnswer);
+                }
+            }
+
+            // Trộn đáp án
+            for (let i = answers.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [answers[i], answers[j]] = [answers[j], answers[i]];
+            }
+
+            const answersContainer = document.getElementById('answers');
+            answersContainer.innerHTML = '';
+            
+            answers.forEach(answer => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.innerHTML = answer;
+                btn.onclick = () => checkAnswer(answer);
+                answersContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedAnswer) {
+            if (questionAnswered) return;
+            
+            questionAnswered = true;
+            const feedback = document.getElementById('feedback');
+            
+            if (selectedAnswer === currentAnswer) {
+                feedback.innerHTML = '🎉👏😊';
+                feedback.className = 'feedback correct';
+                score += 10;
+                document.getElementById('score').innerHTML = `Điểm: ${score}`;
+                
+                // Hiệu ứng pháo hoa
+                setTimeout(() => {
+                    createFireworks();
+                }, 100);
+            } else {
+                feedback.innerHTML = '😢💔😞';
+                feedback.className = 'feedback incorrect';
+            }
+
+            // Tự động tạo câu hỏi mới sau 2 giây
+            setTimeout(() => {
+                generateQuestion();
+            }, 2000);
+        }
+
+        function createFireworks() {
+            const colors = ['🎆', '✨', '🌟', '💫', '🎇'];
+            for (let i = 0; i < 10; i++) {
+                const firework = document.createElement('div');
+                firework.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.position = 'fixed';
+                firework.style.left = Math.random() * window.innerWidth + 'px';
+                firework.style.top = Math.random() * window.innerHeight + 'px';
+                firework.style.fontSize = '2rem';
+                firework.style.pointerEvents = 'none';
+                firework.style.zIndex = '1000';
+                firework.style.animation = 'celebrate 1s ease-out forwards';
+                
+                document.body.appendChild(firework);
+                
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+        }
+
+        // Khởi tạo
+        createStars();
+        generateQuestion();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9882e18db1973e0d',t:'MTc1OTM5NDI4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
